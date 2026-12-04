@@ -1,0 +1,72 @@
+.workshop-page.christmas .workshop-badge { background: #b91c1c; color: #fff; }
+.workshop-page.christmas .workshop-header h1 { color: #b91c1c; }
+.workshop-page.christmas .workshop-btn { background: #b91c1c; color: #fff; }
+.workshop-page.christmas .event-info { font-weight: 600; color: #0f3d2e; }
+.workshop-page.christmas .location-options { display: flex; flex-direction: column; gap: 12px; }
+
+/* ---------- Decorations ---------- */
+.workshop-page.christmas {
+  background: linear-gradient(180deg, #0f3d2e 0%, #14523d 50%, #7f1d1d 100%);
+}
+.workshop-page.christmas .workshop-card {
+  position: relative;
+  border: 4px solid #d9b36c;
+}
+
+/* String lights along the top of the card */
+.xmas-lights {
+  position: absolute;
+  top: 6px;
+  left: 28px;
+  right: 28px;
+  display: flex;
+  justify-content: space-between;
+  border-top: 2px solid #14532d;
+  pointer-events: none;
+}
+.xmas-lights span {
+  width: 11px;
+  height: 17px;
+  border-radius: 50%;
+  background: currentColor;
+  color: #ef4444;
+  box-shadow: 0 0 10px 3px currentColor;
+  animation: xmas-twinkle 1.4s ease-in-out infinite;
+}
+.xmas-lights span:nth-child(4n + 2) { color: #facc15; animation-delay: 0.35s; }
+.xmas-lights span:nth-child(4n + 3) { color: #22c55e; animation-delay: 0.7s; }
+.xmas-lights span:nth-child(4n) { color: #3b82f6; animation-delay: 1.05s; }
+@keyframes xmas-twinkle {
+  50% { opacity: 0.35; box-shadow: 0 0 3px 0 currentColor; }
+}
+
+/* Falling snow */
+.xmas-snow {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 50;
+}
+.xmas-snow span {
+  position: absolute;
+  top: -30px;
+  color: #fff;
+  opacity: 0.85;
+  text-shadow: 0 0 4px #93c5fd;
+  animation: xmas-fall linear infinite;
+}
+@keyframes xmas-fall {
+  to { transform: translate(30px, 110vh) rotate(360deg); }
+}
+
+.xmas-row { font-size: 28px; margin: 8px 0 12px; }
+
+@media (max-width: 600px) {
+  .xmas-lights { left: 16px; right: 16px; }
+  .xmas-lights span:nth-child(n + 11) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmas-lights span { animation: none; }
+  .xmas-snow { display: none; }
+}

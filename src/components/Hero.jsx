@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import "../styles/Hero.css";
 import heroBg from "../assets/images/hero-bg.jpg";
 import AdPopup from "./AdPopup";
+import XmasDecor from "./XmasDecor";
 
 function Hero() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -37,6 +38,7 @@ function Hero() {
         width="1920"
         height="1080"
       />
+      <XmasDecor />
       <div className="hero-content">
         <h1>
           Discover Your
@@ -80,12 +82,12 @@ function Hero() {
                   Apply for Free Art Class
                 </Link>
                 <Link
-                  to="/spm-arts-workshop"
+                  to="/christmas-art-workshop"
                   className="register-option"
                   role="menuitem"
                   onClick={() => setMenuOpen(false)}
                 >
-                  SPM Arts Workshop
+                  🎄 Christmas Day Fun Activities
                 </Link>
               </div>
             )}

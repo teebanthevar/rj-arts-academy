@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 
 import "./App.css";
 
@@ -29,8 +29,8 @@ const TutorLogin = lazy(() => import("./pages/tutor/TutorLogin"));
 // ⭐ NEW: Free Art Class Application (B40)
 const ApplyForm = lazy(() => import("./pages/ApplyForm"));
 
-// ⭐ NEW: SPM Arts Workshop Registration
-const SpmWorkshopRegistration = lazy(() => import("./pages/SpmWorkshopRegistration"));
+// Christmas workshop registration
+const ChristmasWorkshopRegistration = lazy(() => import("./pages/ChristmasWorkshopRegistration"));
 
 // ⭐ NEW: Step-by-Step Drawing Tutorials
 const DrawingTutorials = lazy(() => import("./pages/DrawingTutorials"));
@@ -161,8 +161,9 @@ export default function App() {
           {/* ⭐ NEW: Free Art Class Application */}
           <Route path="/apply" element={<ApplyForm />} />
 
-          {/* ⭐ NEW: SPM Arts Workshop Registration */}
-          <Route path="/spm-arts-workshop" element={<SpmWorkshopRegistration />} />
+          {/* Christmas workshop registration */}
+          <Route path="/christmas-art-workshop" element={<ChristmasWorkshopRegistration />} />
+          <Route path="/spm-arts-workshop" element={<Navigate to="/christmas-art-workshop" replace />} />
 
           {/* ⭐ NEW: Step-by-Step Drawing Tutorials */}
           <Route path="/tutorials" element={<DrawingTutorials />} />

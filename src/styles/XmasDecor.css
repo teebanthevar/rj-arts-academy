@@ -1,0 +1,113 @@
+.hero { position: relative; }
+
+.hero-xmas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Increase "top" if your menu bar covers the lights */
+.hero-xmas-lights {
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  border-top: 2px solid #14532d;
+}
+.hero-xmas-lights span {
+  width: 12px;
+  height: 18px;
+  border-radius: 50%;
+  background: currentColor;
+  color: #ef4444;
+  box-shadow: 0 0 12px 4px currentColor;
+  animation: hero-twinkle 1.4s ease-in-out infinite;
+}
+.hero-xmas-lights span:nth-child(4n + 2) { color: #facc15; animation-delay: 0.35s; }
+.hero-xmas-lights span:nth-child(4n + 3) { color: #22c55e; animation-delay: 0.7s; }
+.hero-xmas-lights span:nth-child(4n) { color: #3b82f6; animation-delay: 1.05s; }
+@keyframes hero-twinkle {
+  50% { opacity: 0.35; box-shadow: 0 0 3px 0 currentColor; }
+}
+
+.hero-xmas-flake {
+  position: absolute;
+  top: -30px;
+  color: #fff;
+  opacity: 0.85;
+  animation: hero-fall linear infinite;
+}
+@keyframes hero-fall {
+  to { top: 100%; transform: rotate(360deg); }
+}
+
+.hero-xmas-corner { position: absolute; bottom: 20px; display: flex; gap: 14px; }
+.hero-xmas-corner.left { left: 20px; }
+.hero-xmas-corner.right { right: 20px; bottom: 110px; } /* clear of the WhatsApp button */
+
+/* Premium glass badge with gold rim */
+.xmas-icon {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  padding: 0;
+  border: 2px solid #e8c27a;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #2f7d5f, #0f3d2e 60%, #07251b);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), 0 0 14px rgba(232, 194, 122, 0.45),
+    inset 0 2px 6px rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.xmas-icon:hover {
+  transform: translateY(-5px) scale(1.08);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.5), 0 0 24px rgba(253, 224, 71, 0.8);
+}
+.xmas-icon:active { transform: scale(0.92); }
+.xmas-icon:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.xmas-icon-face { display: flex; align-items: center; justify-content: center; height: 100%; }
+.xmas-icon-face svg { width: 68%; height: 68%; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.4)); }
+
+/* Reactions */
+.react-tree { animation: react-pop 0.6s ease; }
+.react-gift { animation: react-jump 0.7s ease; }
+.react-snowman { animation: react-spin 0.7s ease; }
+.react-bell { animation: react-ring 0.9s ease; transform-origin: 50% 10%; }
+@keyframes react-pop { 40% { transform: scale(1.4); } 70% { transform: scale(0.9); } }
+@keyframes react-jump { 30% { transform: translateY(-20px) rotate(-12deg); } 60% { transform: translateY(0) rotate(10deg); } 80% { transform: translateY(-6px); } }
+@keyframes react-spin { to { transform: rotate(360deg); } }
+@keyframes react-ring { 15% { transform: rotate(30deg); } 35% { transform: rotate(-25deg); } 55% { transform: rotate(18deg); } 75% { transform: rotate(-10deg); } }
+
+.xmas-burst { position: absolute; inset: 0; pointer-events: none; }
+.xmas-burst i {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  font-style: normal;
+  font-size: 20px;
+  opacity: 0;
+  animation: react-burst 0.9s ease-out forwards;
+}
+@keyframes react-burst {
+  0% { opacity: 1; transform: translate(0, 0) scale(0.5); }
+  100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1.3); }
+}
+
+@media (max-width: 600px) {
+  .hero-xmas-lights span:nth-child(n + 13) { display: none; }
+  .hero-xmas-corner { gap: 8px; bottom: 8px; }
+  .hero-xmas-corner.left { left: 8px; }
+  .hero-xmas-corner.right { right: 8px; bottom: 8px; }
+  .xmas-icon { width: 46px; height: 46px; }
+  .xmas-burst i { top: 12px; left: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-xmas-lights span { animation: none; }
+  .hero-xmas-flake, .xmas-burst { display: none; }
+  .xmas-icon-face { animation: none; }
+}
