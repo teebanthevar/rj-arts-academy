@@ -7,7 +7,8 @@ const SPM = "SPM Arts Workshop";
 
 // Christmas date follows the venue
 const dateOf = (r) => {
-  if (eventOf(r) !== XMAS || !r.location) return "";
+  if (eventOf(r) !== XMAS || !r.location || r.location === "-") return "";
+  if (r.location.includes("Menglembu")) return "20 Dec 2026";
   return r.location.includes("Slim River") ? "12 Dec 2026" : "13 Dec 2026";
 };
 
@@ -67,8 +68,8 @@ function AdminWorkshopRegistrations() {
     [rows, eventFilter]
   );
   const events = unique([XMAS, SPM, ...rows.map(eventOf)]);
-  const slots = unique(eventRows.map((r) => r.time_slot));
-  const venues = unique(eventRows.map((r) => r.location));
+  const slots = unique(eventRows.map((r) => r.time_slot)).filter((v) => v !== "-");
+  const venues = unique(eventRows.map((r) => r.location)).filter((v) => v !== "-");
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -98,13 +99,13 @@ function AdminWorkshopRegistrations() {
   const exportCsv = () => {
     const headers = [
       "Event", "Child Name", "Parent Name", "Age", "School", "Email", "City",
-      "State", "WhatsApp", "Event Date", "Venue", "Time Slot", "Registered At",
+      "State", "WhatsApp", "Event Date", "Venue", "Time Slot", "Programme", "Subjects", "Total (RM)", "Registered At",
     ];
     const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
     const lines = filtered.map((r) =>
       [
         eventOf(r), r.student_name, r.parent_name, r.age, r.school_name, r.email, r.city,
-        r.state, r.whatsapp, dateOf(r), r.location, r.time_slot, formatDate(r.created_at),
+        r.state, r.whatsapp, dateOf(r), r.location, r.time_slot, r.programmes, r.subjects, r.total_amount, formatDate(r.created_at),
       ].map(esc).join(",")
     );
     const csv = [headers.map(esc).join(","), ...lines].join("\n");
@@ -200,6 +201,9 @@ function AdminWorkshopRegistrations() {
                 <th>Venue</th>
                 <th>Time Slot</th>
                 <th>Event</th>
+                <th>Programme</th>
+                <th>Subjects</th>
+                <th>Total (RM)</th>
                 <th>Registered</th>
               </tr>
             </thead>
@@ -229,6 +233,9 @@ function AdminWorkshopRegistrations() {
                   <td data-label="Venue">{r.location || "-"}</td>
                   <td data-label="Time Slot"><span className="wr-slot">{r.time_slot}</span></td>
                   <td data-label="Event">{eventOf(r)}</td>
+                  <td data-label="Programme">{r.programmes || "-"}</td>
+                  <td data-label="Subjects">{r.subjects || "-"}</td>
+                  <td data-label="Total (RM)">{r.total_amount ?? "-"}</td>
                   <td data-label="Registered" className="wr-date">{formatDate(r.created_at)}</td>
                 </tr>
               ))}

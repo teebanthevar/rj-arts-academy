@@ -5,8 +5,8 @@ import poster from "../assets/images/christmas-poster.jpg";
 import "../styles/AdPopup.css";
 
 const SEEN_KEY = "xmasPopupSeen";
-// The popup stops showing after the last session (13 Dec, 3 p.m. Malaysia time)
-const ENDS_AT = new Date("2026-12-13T15:00:00+08:00");
+// The popup stops showing after the workshop (20 Dec, 7 p.m. Malaysia time)
+const ENDS_AT = new Date("2026-12-20T19:00:00+08:00");
 
 // Browser storage can be blocked, so wrap it
 const wasSeen = () => {
@@ -58,7 +58,7 @@ function AdPopup() {
           <img
             className="ad-poster"
             src={poster}
-            alt="Christmas Art Workshop, 12 and 13 December 2026, Perak, ages 4 to 18, RM59"
+            alt="Christmas Art Workshop, 20 December 2026, Menglembu, Ipoh, ages 4 to 18, RM59"
           />
         </Link>
         <Link to="/christmas-art-workshop" className="ad-apply" onClick={close}>

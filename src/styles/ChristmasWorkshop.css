@@ -70,3 +70,33 @@
   .xmas-lights span { animation: none; }
   .xmas-snow { display: none; }
 }
+
+.workshop-page.christmas .time-option.done { opacity: 0.55; cursor: default; background: #f3f4f6; }
+.workshop-page.christmas .time-option.selected { cursor: default; }
+
+/* ---------- Programme choice and price ---------- */
+.pick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+  padding: 14px 16px;
+  border: 2px solid #e5d9c3;
+  border-radius: 14px;
+  background: #fffdf8;
+  cursor: pointer;
+}
+.pick.on { border-color: #b91c1c; background: #fef2f2; }
+.pick input { width: 20px; height: 20px; flex: none; accent-color: #b91c1c; }
+.pick-text { flex: 1; display: flex; flex-direction: column; gap: 2px; text-align: left; }
+.pick-text small { color: #6b7280; }
+.pick-price { font-weight: 700; color: #b91c1c; white-space: nowrap; }
+.academic-box { margin: 6px 0 0 16px; padding-left: 14px; border-left: 3px solid #d9b36c; }
+.subject-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 10px; }
+.pick.small { padding: 10px 12px; }
+.package-tip { margin: 8px 0; padding: 10px 12px; border-radius: 10px; background: #fef9c3; }
+.package-tip button { border: 0; background: none; color: #b91c1c; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.price-summary { margin: 18px 0; padding: 14px 16px; border-radius: 14px; background: #0f3d2e; color: #fff; }
+.price-summary > div { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
+.price-total { margin-top: 6px; padding-top: 8px !important; border-top: 1px dashed rgba(255, 255, 255, 0.5); font-size: 20px; font-weight: 800; color: #fde047; }
+@media (max-width: 600px) { .subject-grid { grid-template-columns: 1fr; } .academic-box { margin-left: 4px; } }
