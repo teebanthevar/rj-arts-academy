@@ -10,6 +10,8 @@ const OPEN_DATE = "Sunday, 20 December 2026";
 const OPEN_TIME = "4:00 p.m. - 7:00 p.m.";
 const OPEN_LOCATION = "25A, Susuran Menglembu, PUSAT PERDAGANGAN MENGLEMBU, 31450 Menglembu, Perak";
 
+const WHATSAPP_NUMBER = "60122451679"; // RJ Arts Academy WhatsApp (country code + number, no + or leading 0)
+
 const ART_PRICE = 59;
 const SUBJECT_PRICE = 40; // per subject when not taking the package
 const PACKAGE_PRICE = 149; // all 5 subjects (normal price RM200)
@@ -244,6 +246,17 @@ function ChristmasWorkshopRegistration() {
     </fieldset>
   );
 
+  const waMessage =
+    `Hello RJ Arts Academy! I just registered for ${EVENT_NAME}.\n\n` +
+    `*Child:* ${form.studentName}\n` +
+    `*Parent:* ${form.parentName}\n` +
+    `*Programme:* ${programmeText}\n` +
+    (wantArt ? `*Art workshop:* ${form.date}, ${form.timeSlot}\n` : "") +
+    (wantAcademic ? `*Academic:* ${isSlimRiver ? "" : subjectText + ", "}${sessionText} (${academicLocation})\n` : "") +
+    `*Total:* RM${total}\n\n` +
+    `Please send me the payment details. Thank you!`;
+  const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`;
+
   if (submitted) {
     return (
       <main className="workshop-page christmas">
@@ -264,11 +277,26 @@ function ChristmasWorkshopRegistration() {
           )}
           {wantAcademic && (
             <p>
-              Academic: <strong>{subjectText}</strong>, <strong>{sessionText}</strong>, at{" "}
-              <strong>{academicLocation}</strong>.
+              Academic:{" "}
+              {/* Slim River's sessionText already lists each subject with its weekday */}
+              {!isSlimRiver && <><strong>{subjectText}</strong>, </>}
+              <strong>{sessionText}</strong>, at <strong>{academicLocation}</strong>.
             </p>
           )}
-          <p>We'll contact you on WhatsApp soon to confirm payment.</p>
+          <p>
+            A confirmation email has been sent to <strong>{form.email}</strong>
+            {" "}(please check your spam folder too).
+          </p>
+          <p>Tap the button below to message us on WhatsApp and confirm payment.</p>
+          <a
+            href={waLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="workshop-btn"
+            style={{ background: "#25D366", color: "#fff", marginBottom: 12 }}
+          >
+            💬 Confirm payment on WhatsApp
+          </a>
           <Link to="/" className="workshop-btn">Back to Home</Link>
         </div>
       </main>
