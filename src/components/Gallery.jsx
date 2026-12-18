@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { supabase } from "../lib/supabase";
 import "../styles/Gallery.css";
 
@@ -14,7 +15,9 @@ const imageModules = import.meta.glob(
 );
 
 const staticImages = Object.entries(imageModules)
-  .sort(([pathA], [pathB]) => pathA.localeCompare(pathB, undefined, { numeric: true }))
+  .sort(([pathA], [pathB]) =>
+    pathA.localeCompare(pathB, undefined, { numeric: true })
+  )
   .map(([path], index) => ({
     id: `static-${index}`,
     src: imageModules[path],
@@ -51,6 +54,23 @@ function Gallery() {
     fetchImages();
   }, []);
 
+  // Lock page scroll + close on Esc while lightbox is open
+  useEffect(() => {
+    if (!selectedImage) return;
+
+    const onKey = (e) => {
+      if (e.key === "Escape") setSelectedImage(null);
+    };
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [selectedImage]);
+
   // Static images first, then newly uploaded Supabase images after
   const images = [...staticImages, ...dynamicImages];
 
@@ -86,30 +106,29 @@ function Gallery() {
           </div>
 
           {!showAll && images.length > 6 && (
-            <button
-              className="gallery-btn"
-              onClick={() => setShowAll(true)}
-            >
+            <button className="gallery-btn" onClick={() => setShowAll(true)}>
               View More
             </button>
           )}
         </>
       )}
 
-      {selectedImage && (
-        <div
-          className="lightbox"
-          onClick={() => setSelectedImage(null)}
-        >
-          <span className="close-btn">&times;</span>
+      {/* Rendered on document.body so the AOS transform on <section>
+          can't break position: fixed centering */}
+      {selectedImage &&
+        createPortal(
+          <div className="lightbox" onClick={() => setSelectedImage(null)}>
+            <span className="close-btn">&times;</span>
 
-          <img
-            src={selectedImage}
-            alt="Selected artwork"
-            className="lightbox-image"
-          />
-        </div>
-      )}
+            <img
+              src={selectedImage}
+              alt="Selected artwork"
+              className="lightbox-image"
+              onClick={(e) => e.stopPropagation()}
+            />
+          </div>,
+          document.body
+        )}
     </section>
   );
 }
